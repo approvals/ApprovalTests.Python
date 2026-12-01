@@ -2,6 +2,7 @@ import importlib
 import inspect
 import pathlib
 import sys
+from types import ModuleType
 
 from typing_extensions import override
 
@@ -43,7 +44,7 @@ def test_every_function_in_approvals_with_verify_has_an_options() -> None:
         assert_verify_methods_have_options(importlib.import_module(module_name))
 
 
-def assert_verify_methods_have_options(module) -> None:
+def assert_verify_methods_have_options(module: ModuleType) -> None:
     for function_name, obj in module.__dict__.items():
         if "verify" not in function_name:
             continue
