@@ -38,6 +38,7 @@ class TestAssertEqualWithReporter(unittest.TestCase):
                     self.received = Path(received_path).read_text(encoding="utf-8-sig")
                     self.approved = Path(approved_path).read_text(encoding="utf-8-sig")
                     self.extention = Path(received_path).suffix
+                    return True
 
             reporter = LocalReporter()
             try:
