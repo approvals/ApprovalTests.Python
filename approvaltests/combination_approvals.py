@@ -1,4 +1,4 @@
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from itertools import product
 from typing import Any
 
@@ -142,7 +142,7 @@ def verify_all_combinations_with_namer(
 def print_combinations(
     formatter: Callable | None,
     function_under_test: Callable,
-    parameter_combinations: CombinationsOfParameters,
+    parameter_combinations: Iterable[Sequence[Any]],
 ) -> str:
     formatter = formatter or args_and_result_formatter
     approval_strings = []
@@ -155,14 +155,14 @@ def print_combinations(
     return "".join(approval_strings)
 
 
-def args_and_result_formatter(args: list[Any], result: int) -> str:
+def args_and_result_formatter(args: Sequence[Any], result: Any) -> str:
     return f"args: {args!r} => {result!r}\n"
 
 
 async def print_combinations_async(
     formatter: Callable | None,
     function_under_test: Callable,
-    parameter_combinations: CombinationsOfParameters,
+    parameter_combinations: Iterable[Sequence[Any]],
 ) -> str:
     formatter = formatter or args_and_result_formatter
     approval_strings = []
