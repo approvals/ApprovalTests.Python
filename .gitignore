@@ -75,3 +75,6 @@ junit-reports/TEST-results.xml
 .ignore/
 
 /setup.py
+
+.claude/worktrees/
+
