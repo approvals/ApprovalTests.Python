@@ -1,8 +1,11 @@
+from typing_extensions import override
+
 from approvaltests.core.reporter import Reporter
 from approvaltests.reporters.multi_reporter import MultiReporter
 
 
 class Works(Reporter):
+    @override
     def report(self, received_path: str, approved_path: str) -> bool:
         return True
 
