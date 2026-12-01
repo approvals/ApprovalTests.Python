@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from typing import Any
 
 from approvaltests import Options, verify_all
 from approvaltests.inline.parse import Parse
@@ -58,7 +59,7 @@ def test_example_step_1() -> None:
     def count_vowels(s: str) -> int:
         return 0
 
-    def test_count_vowels():
+    def test_count_vowels() -> None:
         """
         Kody
         """
@@ -80,7 +81,7 @@ def test_example_step_2() -> None:
     def count_vowels(s: str) -> int:
         return sum(1 for c in s if c in "aeo")
 
-    def test_count_vowels():
+    def test_count_vowels() -> None:
         """
         Kody -> 1
         Teresa -> 3
@@ -128,7 +129,7 @@ def test_with_3_parameters() -> None:
     counter = 0
 
     def to(tin: type, tout: type) -> Callable:
-        def wrapped(input):
+        def wrapped(input: Any) -> Any:
             nonlocal counter
             counter += 1
             assert type(input) is tin
