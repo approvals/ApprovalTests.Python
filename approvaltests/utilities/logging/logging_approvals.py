@@ -25,7 +25,7 @@ def verify_logging(
             exc_type: type[BaseException] | None,
             exc_val: BaseException | None,
             exc_tb: TracebackType | None,
-        ) -> bool:
+        ) -> None:
             self.l.__exit__(exc_type, exc_val, exc_tb)
             self.options = self.options.add_scrubber(
                 DateScrubber.get_scrubber_for("2023-07-16 17:39:03.293919")
