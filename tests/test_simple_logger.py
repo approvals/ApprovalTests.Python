@@ -235,7 +235,7 @@ def test_race_condition() -> None:
         yield
         whose_turn += 1
 
-    log1 = "Log1"
+    log1: object = "Log1"
 
     def thread_1() -> None:
         nonlocal log1
@@ -246,7 +246,7 @@ def test_race_condition() -> None:
         with wait_for(4):
             SimpleLogger.event("event_b")
 
-    log2 = "Log2"
+    log2: object = "Log2"
 
     def thread_2() -> None:
         nonlocal log2
