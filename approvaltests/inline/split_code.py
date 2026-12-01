@@ -1,4 +1,3 @@
-import re
 from enum import Enum
 
 from typing_extensions import override
@@ -37,7 +36,7 @@ class SplitCode:
             elif state == State.BEFORE:
                 before.append(line)
             elif state == State.FIRST_LINE_OF_METHOD_BODY:
-                tab = re.compile(r"^\s*").match(line).group()
+                tab = line[: len(line) - len(line.lstrip())]
                 if stripped_line.startswith('"""'):
                     state = State.IN_DOCSTRING
                     doc_string_quotes = '"""'
