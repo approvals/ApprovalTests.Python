@@ -12,7 +12,7 @@ def verify_command_line_with_inputs(
     inputs: Sequence[Any] | None = None,
     options: Options | None = None,
 ) -> None:
-    input_string = "\n".join(map(lambda a: f"{a}", inputs))
+    input_string = "\n".join(map(lambda a: f"{a}", inputs or []))
     verify_command_line(command, input_string=input_string, options=options)
 
 
