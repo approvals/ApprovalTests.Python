@@ -13,7 +13,7 @@ class PyTestNamer(Namer):
 
     def __init__(self, request: FixtureRequest) -> None:
         self.request = request
-        self.filepath, self.filename = os.path.split(str(self.request.fspath))
+        self.filepath, self.filename = os.path.split(str(self.request.path))
         self.config: dict[str, str] = {}
         subdir = self.request.config.getoption(
             "approvaltests_subdirectory", default=None
