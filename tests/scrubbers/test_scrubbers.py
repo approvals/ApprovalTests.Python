@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Any, cast
 
 from approvaltests.approvals import verify, verify_all, verify_as_json, verify_exception
 from approvaltests.core.options import Options
@@ -40,7 +41,9 @@ def test_invalid_argument_to_create_regex_scrubber() -> None:
     verify_exception(
         lambda: verify(
             'and then jane said "blah blah blah "',
-            options=Options().with_scrubber(create_regex_scrubber("(blah )+", 1)),
+            options=Options().with_scrubber(
+                create_regex_scrubber("(blah )+", cast(Any, 1))
+            ),
         )
     )
 
