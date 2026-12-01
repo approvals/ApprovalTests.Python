@@ -34,9 +34,10 @@ def test_simulator_produces_correct_output() -> None:
 # begin-snippet: numpy_custom_reporter
 
 
-def load_ndarray(path: str):
+def load_ndarray(path: str) -> np.ndarray:
     with open(path, mode="rb") as f:
-        return np.load(f)
+        loaded: np.ndarray = np.load(f)
+        return loaded
 
 
 class NDArrayDiffReporter(Reporter):
