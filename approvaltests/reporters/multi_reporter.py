@@ -17,8 +17,12 @@ class MultiReporter(Reporter):
 
     @override
     def report(self, received_path: str, approved_path: str) -> bool:
-        for reporter in self.reporters:
-            reporter.report(received_path, approved_path)
+        return any(
+            [
+                reporter.report(received_path, approved_path)
+                for reporter in self.reporters
+            ]
+        )
 
     @override
     def __str__(self) -> str:
