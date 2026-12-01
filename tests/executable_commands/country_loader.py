@@ -11,7 +11,7 @@ from tests.executable_commands.country import Country
 class CountryLoader(ExecutableCommand, Loader[list[Country]]):
     @override
     def load(self) -> list[Country]:
-        pass
+        raise NotImplementedError("CountryLoader.load is not implemented")
 
     @override
     def get_command(self) -> str:
