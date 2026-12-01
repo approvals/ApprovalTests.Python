@@ -33,12 +33,12 @@ class FirstWorkingReporter(Reporter):
         return False
 
     @override
-    def __str__(self):
+    def __str__(self) -> str:
         reporters_string = ", ".join(str(s) for s in self.reporters)
         return f"FirstWorkingReporter({reporters_string})"
 
     __repr__ = __str__
 
     @override
-    def __eq__(self, other) -> bool:
+    def __eq__(self, other: object) -> bool:
         return repr(self) == repr(other)
