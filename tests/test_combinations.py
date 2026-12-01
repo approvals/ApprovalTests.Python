@@ -161,13 +161,13 @@ def test_starting_snippet() -> None:
     # end-snippet
 
 
-def is_awake(day: str, time) -> str:
+def is_awake(day: str, time: str) -> str:
     weekdays = ["Monday"]
     is_weekday = day in weekdays
-    time = int(time.replace(":00", ""))
-    if is_weekday and time > 8:
+    hour = int(time.replace(":00", ""))
+    if is_weekday and hour > 8:
         return "Yes"
-    elif not is_weekday and time < 10:
+    elif not is_weekday and hour < 10:
         return "No"
     else:
         return "Maybe"
