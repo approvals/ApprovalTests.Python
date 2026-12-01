@@ -42,7 +42,7 @@ class GameOfLife:
     def advance(self) -> "GameOfLife":
         old = self.board
 
-        def my_next(x, y):
+        def my_next(x: int, y: int) -> int:
             count = (
                 old(x + 1, y)
                 + old(x + 1, y - 1)
@@ -53,13 +53,13 @@ class GameOfLife:
                 + old(x, y + 1)
                 + old(x, y - 1)
             )
-            return count == 3 or (count == 2 and old(x, y))
+            return int(count == 3 or (count == 2 and old(x, y) == 1))
 
         self.board = my_next
         return self
 
     @override
-    def __str__(self):
+    def __str__(self) -> str:
         return print_grid(
             5, 5, lambda x, y: f"{self.alive} " if self.board(x, y) else f"{self.dead} "
         )
@@ -133,24 +133,24 @@ class VerifyTests(unittest.TestCase):
         o.json = {"a": 0, "z": 26}
         verify_as_json(o)
 
-    def test_verify_as_json_raises_type_error_for_non_renderable_types(self):
+    def test_verify_as_json_raises_type_error_for_non_renderable_types(self) -> None:
         with self.assertRaises(AttributeError):
             verify_as_json(Ellipsis, self.reporter)
 
-    def test_verify_as_json_raises_value_error_for_non_renderable_values(self):
+    def test_verify_as_json_raises_value_error_for_non_renderable_values(self) -> None:
         circular_data: list[list] = []
         circular_data.append(circular_data)
         with self.assertRaises(ValueError):
             verify_as_json(circular_data, self.reporter)
 
-    def test_json_in_json(self):
+    def test_json_in_json(self) -> None:
         dict = {"a": 1, "b": 2, "c": 3}
         verify_as_json(
             {"type": "dictionary", "value": json.dumps(dict)},
             deserialize_json_fields=True,
         )
 
-    def test_json_in_dict_in_json(self):
+    def test_json_in_dict_in_json(self) -> None:
         dict = {"a": 1, "b": 2, "c": 3}
         verify_as_json(
             {"type": "dictionary", "value": {"key": json.dumps(dict)}},
@@ -162,7 +162,7 @@ class VerifyTests(unittest.TestCase):
         filename = get_adjacent_file(name)
         verify_file(filename, self.reporter)
 
-    def test_verify_file_with_windows_1252_encoding(self):
+    def test_verify_file_with_windows_1252_encoding(self) -> None:
         name = "exampleFileWindows1252.txt"
         filename = get_adjacent_file(name)
         verify_file(filename, self.reporter)
@@ -270,19 +270,19 @@ class VerifyTests(unittest.TestCase):
 
         verify(story)
 
-    def test_exist_file_extension(self):
+    def test_exist_file_extension(self) -> None:
         verify_file(get_adjacent_file("sample.xml"))
 
-    def test_exist_file_with_modified_extension(self):
+    def test_exist_file_with_modified_extension(self) -> None:
         verify_file(
             get_adjacent_file("sample.xml"),
             options=Options().for_file.with_extension(".json"),
         )
 
-    def test_verify_converts_to_string(self):
+    def test_verify_converts_to_string(self) -> None:
         verify(1)
 
-    def test_verify_automatic_approval(self):
+    def test_verify_automatic_approval(self) -> None:
         with disabled_front_reporter():
             approvals.settings().allow_multiple_verify_calls_for_this_method()
             delete_approved_file()
@@ -295,7 +295,7 @@ class VerifyTests(unittest.TestCase):
                 )
             verify(2)
 
-    def test_verify_custom_comparator_allows_all_inputs(self):
+    def test_verify_custom_comparator_allows_all_inputs(self) -> None:
         class EverythingIsTrue(Comparator):
             @override
             def compare(self, received_path: str, approved_path: str) -> bool:
@@ -304,7 +304,7 @@ class VerifyTests(unittest.TestCase):
         verify(random.random(), options=Options().with_comparator(EverythingIsTrue()))
 
     # begin-snippet: verifiable_object_example
-    def test_verifiable(self):
+    def test_verifiable(self) -> None:
         class MarkdownParagraph(Verifiable):
             def __init__(self, title: str, text: str) -> None:
                 self.title = title
@@ -329,8 +329,8 @@ class VerifyTests(unittest.TestCase):
 
     # end-snippet
 
-    def test_verify_exception(self):
-        def throw_exception():
+    def test_verify_exception(self) -> None:
+        def throw_exception() -> None:
             raise RuntimeError("some error")
 
         verify_exception(throw_exception)
