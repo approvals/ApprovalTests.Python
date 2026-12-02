@@ -47,7 +47,6 @@ def load_ndarray(path: str) -> np.ndarray:
         loaded: np.ndarray = np.load(f)
         return loaded
 
-
 class NDArrayDiffReporter(Reporter):
     @override
     def report(self, received_path: str, approved_path: str) -> bool:

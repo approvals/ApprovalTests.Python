@@ -57,7 +57,9 @@ Here's an example:
 <a id='snippet-markdown_table_example'></a>
 ```py
 inputs = ["verify json", "verify all", "verify parameters", "verify as json"]
-table = MarkdownTable.with_headers("Input", "Camel Case", "Snake Case", "Kebab Case")
+table = MarkdownTable.with_headers(
+    "Input", "Camel Case", "Snake Case", "Kebab Case"
+)
 table.add_rows_for_inputs(inputs, to_camel_case, to_snake_case, to_kebab_case)
 verify(table)
 ```
