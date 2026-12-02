@@ -29,7 +29,8 @@ def set_front_loaded_reporter(reporter: Reporter | None) -> None:
 def get_front_loaded_reporter() -> Reporter | None:
     if not hasattr(FRONT_LOADED_REPORTER, "instance"):
         return DefaultFrontLoadedReporter()
-    return FRONT_LOADED_REPORTER.instance
+    instance: Reporter | None = FRONT_LOADED_REPORTER.instance
+    return instance
 
 
 @contextmanager
