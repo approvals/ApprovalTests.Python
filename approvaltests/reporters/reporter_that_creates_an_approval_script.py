@@ -17,7 +17,9 @@ class ReporterThatCreatesAnApprovalScript(Reporter):
                 self.create_script_windows()
             else:
                 self.create_script_unix()
-        append_to_file(ReporterThatCreatesAnApprovalScript.file, f"{script}\n")
+        script_file = ReporterThatCreatesAnApprovalScript.file
+        assert script_file is not None
+        append_to_file(script_file, f"{script}\n")
 
     def create_script_unix(self) -> None:
         APPROVAL_TESTS_TEMP_DIRECTORY.mkdir(parents=True, exist_ok=True)
