@@ -52,7 +52,7 @@ for example:
 <!-- snippet: verifiable_object_example -->
 <a id='snippet-verifiable_object_example'></a>
 ```py
-def test_verifiable(self):
+def test_verifiable(self) -> None:
     class MarkdownParagraph(Verifiable):
         def __init__(self, title: str, text: str) -> None:
             self.title = title

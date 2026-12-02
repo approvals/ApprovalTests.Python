@@ -42,9 +42,10 @@ we won't cover here.
 <!-- snippet: numpy_custom_reporter -->
 <a id='snippet-numpy_custom_reporter'></a>
 ```py
-def load_ndarray(path: str):
+def load_ndarray(path: str) -> np.ndarray:
     with open(path, mode="rb") as f:
-        return np.load(f)
+        loaded: np.ndarray = np.load(f)
+        return loaded
 
 class NDArrayDiffReporter(Reporter):
     @override
@@ -59,5 +60,5 @@ class NDArrayDiffReporter(Reporter):
         print(np.testing.build_err_msg([received, approved], err_msg=to_approve_msg))
         return True
 ```
-<sup><a href='/tests/test_example_numpy.py#L34-L55' title='Snippet source file'>snippet source</a> | <a href='#snippet-numpy_custom_reporter' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/tests/test_example_numpy.py#L34-L56' title='Snippet source file'>snippet source</a> | <a href='#snippet-numpy_custom_reporter' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
