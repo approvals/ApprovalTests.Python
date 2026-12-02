@@ -24,7 +24,7 @@ def is_team_city(
     environment_loader: Callable[[str], str | None] = os.environ.get,
 ) -> bool:
     team_city_version = environment_loader("TEAMCITY_VERSION")
-    team_city = team_city_version and team_city_version != "LOCAL"
+    team_city = bool(team_city_version and team_city_version != "LOCAL")
     return team_city
 
 
