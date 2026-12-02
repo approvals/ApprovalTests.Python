@@ -26,7 +26,7 @@ def calculate_total_size(input_arguments: VariationForEachParameter) -> int:
 def verify_best_covering_pairs(
     function_under_test: Callable[..., Any],
     input_arguments: VariationForEachParameter,
-    formatter: Callable[..., Any] | None = None,
+    formatter: Callable[[Sequence[Any], Any], str] | None = None,
     reporter: ReporterForTesting | None = None,
     *,  # enforce keyword arguments - https://www.python.org/dev/peps/pep-3102/
     options: Options | None = None,
@@ -86,7 +86,7 @@ def verify_all_combinations_with_labeled_input(
 def verify_all_combinations(
     function_under_test: Callable[..., Any],
     input_arguments: VariationForEachParameter,
-    formatter: Callable[..., Any] | None = None,
+    formatter: Callable[[Sequence[Any], Any], str] | None = None,
     reporter: ReporterForTesting | None = None,
     *,  # enforce keyword arguments - https://www.python.org/dev/peps/pep-3102/
     options: Options | None = None,
@@ -114,7 +114,7 @@ def verify_all_combinations(
 def verify_all_combinations_with_namer(
     function_under_test: Callable[..., Any],
     input_arguments: VariationForEachParameter,
-    formatter: Callable[..., Any] | None = None,
+    formatter: Callable[[Sequence[Any], Any], str] | None = None,
     reporter: Reporter | None = None,
     *,  # enforce keyword arguments - https://www.python.org/dev/peps/pep-3102/
     options: Options | None = None,
@@ -140,7 +140,7 @@ def verify_all_combinations_with_namer(
 
 
 def print_combinations(
-    formatter: Callable[..., Any] | None,
+    formatter: Callable[[Sequence[Any], Any], str] | None,
     function_under_test: Callable[..., Any],
     parameter_combinations: Iterable[Sequence[Any]],
 ) -> str:
@@ -160,7 +160,7 @@ def args_and_result_formatter(args: Sequence[Any], result: Any) -> str:
 
 
 async def print_combinations_async(
-    formatter: Callable[..., Any] | None,
+    formatter: Callable[[Sequence[Any], Any], str] | None,
     function_under_test: Callable[..., Any],
     parameter_combinations: Iterable[Sequence[Any]],
 ) -> str:
@@ -178,7 +178,7 @@ async def print_combinations_async(
 async def verify_all_combinations_async(
     function_under_test: Callable[..., Any],
     input_arguments: VariationForEachParameter,
-    formatter: Callable[..., Any] | None = None,
+    formatter: Callable[[Sequence[Any], Any], str] | None = None,
     reporter: ReporterForTesting | None = None,
     *,
     options: Options | None = None,

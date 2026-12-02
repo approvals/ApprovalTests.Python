@@ -128,7 +128,7 @@ def test_with_3_parameters() -> None:
 
     counter = 0
 
-    def to(tin: type, tout: type) -> Callable[..., Any]:
+    def to(tin: type, tout: type) -> Callable[[Any], Any]:
         def wrapped(input: Any) -> Any:
             nonlocal counter
             counter += 1

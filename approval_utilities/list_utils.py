@@ -3,7 +3,7 @@ from typing import Any
 
 
 def format_list(
-    alist: Iterable[Any], formatter: Callable[..., Any] | None, header: str
+    alist: Iterable[Any], formatter: Callable[[Any], str] | None, header: str
 ) -> str:
     if formatter is None:
         formatter = FormatLineItem().print_item

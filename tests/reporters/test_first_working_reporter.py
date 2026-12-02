@@ -10,7 +10,7 @@ from approvaltests.reporters.first_working_reporter import FirstWorkingReporter
 
 class ReporterForTesting(Reporter):
     def __init__(
-        self, success: bool, additional: Callable[..., Any] | None = None
+        self, success: bool, additional: Callable[[], Any] | None = None
     ) -> None:
         self.additional = additional or (lambda: None)
         self.called = False
