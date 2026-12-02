@@ -1,6 +1,7 @@
 import functools
 import warnings
 from collections.abc import Callable
+from typing import Any
 
 
 def deprecated(reason: str) -> Callable:
@@ -10,7 +11,7 @@ def deprecated(reason: str) -> Callable:
         when the function is used."""
 
         @functools.wraps(func)
-        def new_func(*args, **kwargs):
+        def new_func(*args: Any, **kwargs: Any) -> Any:
             warnings.simplefilter("always", DeprecationWarning)  # turn off filter
             warnings.warn(
                 f"Call to deprecated function {func.__name__}. {reason}",
