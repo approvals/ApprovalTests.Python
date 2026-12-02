@@ -18,7 +18,7 @@ def use_utc_timezone() -> ContextManager[None]:
             exc_type: type[BaseException] | None,
             exc_val: BaseException | None,
             exc_tb: TracebackType | None,
-        ) -> bool:
+        ) -> None:
             if self.timezone is None:
                 os.environ.pop("TZ")
             else:

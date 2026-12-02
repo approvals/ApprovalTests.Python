@@ -22,7 +22,7 @@ def verify_simple_logger(
             exc_type: type[BaseException] | None,
             exc_val: BaseException | None,
             exc_tb: TracebackType | None,
-        ) -> bool:
+        ) -> None:
             verify(self.output, options=options)
 
     return VerifySimpleLogger()
