@@ -71,9 +71,7 @@ def test_verifiable(self) -> None:
         def get_verify_parameters(self, options: Options) -> VerifyParameters:
             return VerifyParameters(options.for_file.with_extension(".md"))
 
-    verify(
-        MarkdownParagraph("Paragraph Title", "This is where the paragraph text is.")
-    )
+    verify(MarkdownParagraph("Paragraph Title", "This is where the paragraph text is."))
 ```
 <sup><a href='/tests/test_verify.py#L306-L330' title='Snippet source file'>snippet source</a> | <a href='#snippet-verifiable_object_example' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->

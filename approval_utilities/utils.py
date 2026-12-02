@@ -37,7 +37,7 @@ def to_json(object_to_verify: Any) -> str:
     )
 
 
-def deserialize_json_fields(a_dict: dict) -> dict:
+def deserialize_json_fields(a_dict: dict[str, Any]) -> dict[str, Any]:
     a_dict = deepcopy(a_dict)
     for key, val in a_dict.items():
         if isinstance(val, str) and val.startswith("{"):

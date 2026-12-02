@@ -1,4 +1,5 @@
 import os
+from typing import Any
 
 from approvaltests import get_scenario_namer, verify_all
 from approvaltests.namer.default_name import get_default_namer
@@ -25,19 +26,19 @@ def default_names(subdirectory: str) -> list[str]:
 PARAMETERS = [(), ("a",), ("a", 2), ("ci", None, 3.5)]
 
 
-def template_names_with_parameters(parameters: tuple) -> list[str]:
+def template_names_with_parameters(parameters: tuple[Any, ...]) -> list[str]:
     namer = TemplatedCustomNamer(TemplatedCustomNamer.DEFAULT_TEMPLATE)
     namer.approvals_subdirectory = ""
     namer.additional_information = ".".join(map(str, parameters))
     return [namer.get_approved_file(".txt"), namer.get_received_file(".txt")]
 
 
-def scenario_names(parameters: tuple) -> list[str]:
+def scenario_names(parameters: tuple[Any, ...]) -> list[str]:
     namer = get_scenario_namer(*parameters)
     return [namer.get_approved_file(".txt"), namer.get_received_file(".txt")]
 
 
-def compare_names_with_parameters(parameters: tuple) -> str:
+def compare_names_with_parameters(parameters: tuple[Any, ...]) -> str:
     template = template_names_with_parameters(parameters)
     expected = scenario_names(parameters) if parameters else default_names("")
     same = list(map(os.path.normpath, template)) == list(

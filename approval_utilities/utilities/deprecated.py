@@ -4,8 +4,8 @@ from collections.abc import Callable
 from typing import Any
 
 
-def deprecated(reason: str) -> Callable:
-    def decorator(func: Callable) -> Callable:
+def deprecated(reason: str) -> Callable[..., Any]:
+    def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
         """This is a decorator which can be used to mark functions
         as deprecated. It will result in a warning being emitted
         when the function is used."""

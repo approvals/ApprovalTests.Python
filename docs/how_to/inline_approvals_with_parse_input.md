@@ -40,6 +40,7 @@ Start by writing an empty implementation with 1 input.
 def count_vowels(s: str) -> int:
     return 0
 
+
 def test_count_vowels() -> None:
     """
     Kody
@@ -71,6 +72,7 @@ Here's an example of where we have handled O, E, & A.
 ```py
 def count_vowels(s: str) -> int:
     return sum(1 for c in s if c in "aeo")
+
 
 def test_count_vowels() -> None:
     """

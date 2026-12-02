@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from typing import Any
 
 from approvaltests.core.comparator import Comparator
 from approvaltests.core.namer import Namer
@@ -9,7 +10,7 @@ from approvaltests.scrubbers import combine_scrubbers
 
 
 class FileOptions:
-    def __init__(self, fields: dict):
+    def __init__(self, fields: dict[str, Any]):
         self.fields = fields
 
     @property
@@ -44,7 +45,7 @@ class FileOptions:
 
 
 class Options:
-    def __init__(self, fields: dict | None = None):
+    def __init__(self, fields: dict[str, Any] | None = None):
         self.fields = fields or {}
 
     @property

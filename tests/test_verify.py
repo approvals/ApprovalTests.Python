@@ -2,6 +2,7 @@ import json
 import random
 import unittest
 from collections.abc import Callable
+from typing import Any
 
 import pytest
 from typing_extensions import override
@@ -138,7 +139,7 @@ class VerifyTests(unittest.TestCase):
             verify_as_json(Ellipsis, self.reporter)
 
     def test_verify_as_json_raises_value_error_for_non_renderable_values(self) -> None:
-        circular_data: list[list] = []
+        circular_data: list[list[Any]] = []
         circular_data.append(circular_data)
         with self.assertRaises(ValueError):
             verify_as_json(circular_data, self.reporter)

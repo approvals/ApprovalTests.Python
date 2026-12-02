@@ -28,7 +28,7 @@ class CountryLoader(ExecutableCommand, Loader[list[Country]]):
         return self.format_data_as_markdown_table(column_names, rows)
 
     def format_data_as_markdown_table(
-        self, column_names: list[str], rows: list[list]
+        self, column_names: list[str], rows: list[list[Any]]
     ) -> str:
         def format_table_row(values: Iterable[Any]) -> str:
             return "| " + " | ".join(map(str, values)) + " |"

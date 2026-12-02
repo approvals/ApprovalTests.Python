@@ -24,9 +24,9 @@ def calculate_total_size(input_arguments: VariationForEachParameter) -> int:
 
 
 def verify_best_covering_pairs(
-    function_under_test: Callable,
+    function_under_test: Callable[..., Any],
     input_arguments: VariationForEachParameter,
-    formatter: Callable | None = None,
+    formatter: Callable[..., Any] | None = None,
     reporter: ReporterForTesting | None = None,
     *,  # enforce keyword arguments - https://www.python.org/dev/peps/pep-3102/
     options: Options | None = None,
@@ -43,7 +43,7 @@ def verify_best_covering_pairs(
 
 
 def run_all_combinations(
-    function_under_test: Callable,
+    function_under_test: Callable[..., Any],
     input_arguments: VariationForEachParameter,
     *,  # enforce keyword arguments - https://www.python.org/dev/peps/pep-3102/
     exception_handler: Callable[[BaseException], None] = SimpleLogger.warning,
@@ -67,7 +67,7 @@ def _get_label_formatter(labels: list[str]) -> Callable[[Sequence[Any], Any], st
 
 
 def verify_all_combinations_with_labeled_input(
-    function_under_test: Callable,
+    function_under_test: Callable[..., Any],
     *,  # enforce keyword arguments - https://www.python.org/dev/peps/pep-3102/
     options: Options | None = None,
     **kwargs: Any,
@@ -84,9 +84,9 @@ def verify_all_combinations_with_labeled_input(
 
 
 def verify_all_combinations(
-    function_under_test: Callable,
+    function_under_test: Callable[..., Any],
     input_arguments: VariationForEachParameter,
-    formatter: Callable | None = None,
+    formatter: Callable[..., Any] | None = None,
     reporter: ReporterForTesting | None = None,
     *,  # enforce keyword arguments - https://www.python.org/dev/peps/pep-3102/
     options: Options | None = None,
@@ -112,9 +112,9 @@ def verify_all_combinations(
 
 
 def verify_all_combinations_with_namer(
-    function_under_test: Callable,
+    function_under_test: Callable[..., Any],
     input_arguments: VariationForEachParameter,
-    formatter: Callable | None = None,
+    formatter: Callable[..., Any] | None = None,
     reporter: Reporter | None = None,
     *,  # enforce keyword arguments - https://www.python.org/dev/peps/pep-3102/
     options: Options | None = None,
@@ -140,8 +140,8 @@ def verify_all_combinations_with_namer(
 
 
 def print_combinations(
-    formatter: Callable | None,
-    function_under_test: Callable,
+    formatter: Callable[..., Any] | None,
+    function_under_test: Callable[..., Any],
     parameter_combinations: Iterable[Sequence[Any]],
 ) -> str:
     formatter = formatter or args_and_result_formatter
@@ -160,8 +160,8 @@ def args_and_result_formatter(args: Sequence[Any], result: Any) -> str:
 
 
 async def print_combinations_async(
-    formatter: Callable | None,
-    function_under_test: Callable,
+    formatter: Callable[..., Any] | None,
+    function_under_test: Callable[..., Any],
     parameter_combinations: Iterable[Sequence[Any]],
 ) -> str:
     formatter = formatter or args_and_result_formatter
@@ -176,9 +176,9 @@ async def print_combinations_async(
 
 
 async def verify_all_combinations_async(
-    function_under_test: Callable,
+    function_under_test: Callable[..., Any],
     input_arguments: VariationForEachParameter,
-    formatter: Callable | None = None,
+    formatter: Callable[..., Any] | None = None,
     reporter: ReporterForTesting | None = None,
     *,
     options: Options | None = None,
@@ -191,7 +191,7 @@ async def verify_all_combinations_async(
 
 
 async def verify_all_combinations_with_labeled_input_async(
-    function_under_test: Callable,
+    function_under_test: Callable[..., Any],
     *,
     options: Options | None = None,
     **kwargs: Any,
@@ -208,7 +208,7 @@ async def verify_all_combinations_with_labeled_input_async(
 
 
 def verify_logging_for_all_combinations(
-    function_to_run: Callable,
+    function_to_run: Callable[..., Any],
     input_arguments: VariationForEachParameter,
     *,  # enforce keyword arguments - https://www.python.org/dev/peps/pep-3102/
     options: Options | None = None,

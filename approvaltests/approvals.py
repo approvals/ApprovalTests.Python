@@ -295,7 +295,7 @@ def verify_file(
 def verify_all(
     header: str,
     alist: Iterable[Any],
-    formatter: Callable | None = None,
+    formatter: Callable[..., Any] | None = None,
     reporter: DiffReporter | None = None,
     encoding: None = None,
     errors: None = None,
@@ -331,7 +331,7 @@ def verify_all(
 
 
 def verify_exception(
-    code_that_throws_exception: Callable,
+    code_that_throws_exception: Callable[..., Any],
     *,  # enforce keyword arguments - https://www.python.org/dev/peps/pep-3102/
     options: Options | None = None,
 ) -> None:

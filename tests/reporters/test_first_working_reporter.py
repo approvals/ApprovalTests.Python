@@ -1,5 +1,6 @@
 import unittest
 from collections.abc import Callable
+from typing import Any
 
 from typing_extensions import override
 
@@ -8,7 +9,9 @@ from approvaltests.reporters.first_working_reporter import FirstWorkingReporter
 
 
 class ReporterForTesting(Reporter):
-    def __init__(self, success: bool, additional: Callable | None = None) -> None:
+    def __init__(
+        self, success: bool, additional: Callable[..., Any] | None = None
+    ) -> None:
         self.additional = additional or (lambda: None)
         self.called = False
         self.success = success

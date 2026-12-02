@@ -13,7 +13,7 @@ from tests.find_stale_approved_files import create_argument_parser
 # Create a temporary sandbox directory and log file
 def create_sandbox(
     approved_files: list[str], log_entries: list[str], nested: bool = False
-) -> tuple[tempfile.TemporaryDirectory, str]:
+) -> tuple[tempfile.TemporaryDirectory[str], str]:
     sandbox_dir = tempfile.TemporaryDirectory()
     log_file_path = os.path.join(sandbox_dir.name, "approvedfiles.log")
 

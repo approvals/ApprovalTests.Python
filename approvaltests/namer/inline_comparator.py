@@ -42,7 +42,7 @@ class InlineComparator(Namer):
         return doc
 
     @staticmethod
-    def get_caller_method(caller_frame: FrameInfo) -> Callable:
+    def get_caller_method(caller_frame: FrameInfo) -> Callable[..., Any]:
         caller_function_name: str = caller_frame[3]
         caller_function_object = caller_frame.frame.f_globals.get(caller_function_name)
         if caller_function_object:
