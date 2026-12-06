@@ -2,6 +2,7 @@ target-version = "py311"
 
 [format]
 line-ending = "lf"
+exclude = ["tests/approved_files/*.md"]
 
 # See https://docs.astral.sh/ruff/rules/
 
