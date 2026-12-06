@@ -25,4 +25,8 @@ class ReportToDiffEngineTray(Reporter):
             "CanKill": False,
         }
 
-        send_tcp_socket("localhost", 3492, json.dumps(payload))
+        try:
+            send_tcp_socket("localhost", 3492, json.dumps(payload))
+        except ConnectionRefusedError:
+            return False
+        return True
