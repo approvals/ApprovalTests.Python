@@ -14,4 +14,9 @@ STARTER_CHARACTER = 🚀
 1. Tell the user to add a release title and description.
 1. Tell the user to push the release button.
 1. Wait for publish action to run on the new release, which you can observe with `gh run list --workflow "Publish Python Package to PyPI" --created YYYY-MM-DD`.
+1. Wait for PyPI to serve the new version of all three packages (`approval_utilities`, `approvaltests`, `approvaltests_minimal`).
+   - Check each with `python -m pip index versions <package> --no-cache-dir`.
+   - The publish action finishing is not enough: test jobs started right away can still install the previous version.
+   - Wait a few more minutes after the new version appears, as GitHub's runners may see it later than you do.
 1. Run the "Test Current Release" GitHub workflow to verify the release.
+   - Check the versions in the job summaries: a job can pass while testing the previous version.
