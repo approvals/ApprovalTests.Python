@@ -9,11 +9,11 @@ from setup_utils import get_requirements_from_file, setup_approvaltests
 required = get_requirements_from_file("../requirements.prod.required.txt")
 
 extras_require = {
-# begin-snippet: approvaltests_minimal_extras
+    # begin-snippet: approvaltests_minimal_extras
     "ClipboardReporter": ["pyperclip"],
     "verify_html": ["beautifulsoup4"],
     "PairwiseCombinations": ["allpairspy"],
-# end-snippet
+    # end-snippet
 }
 
 setup_approvaltests(
