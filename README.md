@@ -197,6 +197,10 @@ typing_extensions>=4.16.0
 These dependencies are needed if you are going to use the related functionality.  
 If you want the bare minimum you can use the pypi project
 [approvaltests_minimal](https://pypi.org/project/approvaltests-minimal/).
+It has these extras, which you can install like this: `pip install "approvaltests_minimal[verify_html]"`
+
+<!-- snippet: approvaltests_minimal_extras -->
+<!-- endSnippet -->
 
 <!-- snippet: requirements.prod.extras.txt -->
 <a id='snippet-requirements.prod.extras.txt'></a>
