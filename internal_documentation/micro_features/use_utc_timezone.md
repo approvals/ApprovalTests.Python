@@ -2,13 +2,6 @@
 
 `use_utc_timezone()` (`approval_utilities/utilities/time_utilities.py`) makes local time be UTC inside a `with` block, on every platform.
 
-## Problem
-It sets the `TZ` environment variable but never tells the C runtime to read it again.
-
-Seen on Windows:
-- If the process has already converted a local time, the block has no effect.
-- If the first conversion happens inside the block, UTC stays in effect after the block ends.
-
 ## Behavior
 - Inside the block, local time conversions such as `datetime.fromtimestamp()` and `datetime.now()` give UTC.
 - After the block, including when it raises, `TZ` and local time are as they were before.
