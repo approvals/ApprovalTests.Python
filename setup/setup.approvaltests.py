@@ -13,5 +13,5 @@ setup_approvaltests(
     package_name="approvaltests",
     package_description="Assertion/verification library to aid testing",
     required=required,
-    extra_requires={},
+    extras_require={},
 )

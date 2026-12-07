@@ -8,7 +8,7 @@ from setup_utils import get_requirements_from_file, setup_approvaltests
 
 required = get_requirements_from_file("../requirements.prod.required.txt")
 
-extra_requires = {
+extras_require = {
     "ClipboardReporter": ["pyperclip"],
     "verify_html": ["beautifulsoup4"],
     "PairwiseCombinations": ["allpairspy"],
@@ -18,5 +18,5 @@ setup_approvaltests(
     package_name="approvaltests_minimal",
     package_description="Assertion/verification library to aid testing with the fewer required dependencies + the ability to opt in for the others ",
     required=required,
-    extra_requires=extra_requires,
+    extras_require=extras_require,
 )

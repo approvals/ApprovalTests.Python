@@ -38,7 +38,7 @@ def setup_approvaltests(
     package_name: str,
     package_description: str,
     required: list[str],
-    extra_requires: dict[str, list[str]],
+    extras_require: dict[str, list[str]],
 ) -> None:
     required += [f"approval_utilities=={get_version()}"]
 
@@ -57,7 +57,7 @@ def setup_approvaltests(
             ],
         },
         install_requires=required,
-        extra_requires=extra_requires,
+        extras_require=extras_require,
         long_description=(_SCRIPT_DIR.parent / "README.md").read_text(),
         long_description_content_type="text/markdown",
         additional_classifiers=[
