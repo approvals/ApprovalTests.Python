@@ -125,8 +125,10 @@ format_wrappers = [FormatterWrapperOfArgparseNamespace(), AlwaysMatch()]
 @contextmanager
 def register_formatter(formatter: FormatWrapper) -> Iterator[None]:
     format_wrappers.insert(0, formatter)
-    yield
-    format_wrappers.remove(formatter)
+    try:
+        yield
+    finally:
+        format_wrappers.remove(formatter)
 
 
 def find_formatter_for_specified_class(data: Any) -> Any:

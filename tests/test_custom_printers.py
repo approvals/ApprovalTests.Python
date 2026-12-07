@@ -1,6 +1,7 @@
 import argparse
 import typing
 
+import pytest
 from typing_extensions import override
 
 from approvaltests import (
@@ -25,17 +26,31 @@ def test_argparse_namespace() -> None:
     verify(result)
 
 
+class ExampleFormatterWrapper(FormatWrapper):
+    @override
+    def is_match(self, data: typing.Any) -> bool:
+        return True
+
+    @override
+    def wrap(self, data: typing.Any) -> typing.Any:
+        return 42
+
+
 def test_register_formatter() -> None:
-    class ExampleFormatterWrapper(FormatWrapper):
-        @override
-        def is_match(self, data: typing.Any) -> bool:
-            return True
-
-        @override
-        def wrap(self, data: typing.Any) -> typing.Any:
-            return 42
-
     with register_formatter(ExampleFormatterWrapper()):
         assert 42 == find_formatter_for_specified_class("Some Result")
         verify("Some Result")
+    assert "Some Result" == find_formatter_for_specified_class("Some Result")
+
+
+def test_register_formatter_unregisters_when_body_raises(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # work on a copy, so a leaked formatter can't affect other tests
+    monkeypatch.setattr(approvals, "format_wrappers", list(approvals.format_wrappers))
+
+    with pytest.raises(RuntimeError, match="failure in body"):
+        with register_formatter(ExampleFormatterWrapper()):
+            raise RuntimeError("failure in body")
+
     assert "Some Result" == find_formatter_for_specified_class("Some Result")
