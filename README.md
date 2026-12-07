@@ -200,6 +200,15 @@ If you want the bare minimum you can use the pypi project
 It has these extras, which you can install like this: `pip install "approvaltests_minimal[verify_html]"`
 
 <!-- snippet: approvaltests_minimal_extras -->
+<a id='snippet-approvaltests_minimal_extras'></a>
+```py
+extras_require = {
+    "ClipboardReporter": ["pyperclip"],
+    "verify_html": ["beautifulsoup4"],
+    "PairwiseCombinations": ["allpairspy"],
+}
+```
+<sup><a href='/setup/setup.approvaltests_minimal.py#L11-L17' title='Snippet source file'>snippet source</a> | <a href='#snippet-approvaltests_minimal_extras' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 <!-- snippet: requirements.prod.extras.txt -->
