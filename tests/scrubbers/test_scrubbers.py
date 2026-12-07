@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import Any, cast
 
+from approval_utilities.utilities.multiline_string_utils import remove_indentation_from
 from approvaltests.approvals import verify, verify_all, verify_as_json, verify_exception
 from approvaltests.core.options import Options
 from approvaltests.scrubbers import combine_scrubbers
@@ -92,3 +93,21 @@ def test_line_scrubber() -> None:
     text_to_remove = "remove"
 
     verify(text, options=Options().with_scrubber(create_line_scrubber(text_to_remove)))
+
+
+def test_line_scrubber_removes_consecutive_lines() -> None:
+    """
+    line 1
+    line 2
+    """
+    text = remove_indentation_from("""
+        line 1
+        remove me
+        remove me too
+        line 2
+        """)
+
+    verify(
+        text,
+        options=Options().with_scrubber(create_line_scrubber("remove")).inline(),
+    )

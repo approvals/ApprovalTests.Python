@@ -74,8 +74,7 @@ def create_line_scrubber(remove_lines_containing: str) -> Scrubber:
 
 
 def scrub_lines_containing(remove_lines_containing: str, text: str) -> str:
-    lines = text.splitlines()
-    for line in lines:
-        if remove_lines_containing in line:
-            lines.remove(line)
-    return "\n".join(lines)
+    lines_to_keep = filter(
+        lambda line: remove_lines_containing not in line, text.splitlines()
+    )
+    return "\n".join(lines_to_keep)
