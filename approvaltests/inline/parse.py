@@ -68,7 +68,7 @@ class Parse(Generic[T]):
         transform1: Callable[[str], T1],
         transform2: Callable[[str], T2],
         int1: Callable[[str], int],
-    ) -> "Parse3[T1, int, int]":
+    ) -> "Parse3[T1, T2, int]":
         def transformer(s: str) -> tuple[T1, T2, int]:
             parts = s.split(",")
             parts = list(map(lambda p: p.strip(), parts))
