@@ -74,7 +74,7 @@ configure_approvaltests()
 <!-- snippet: configure_approvaltests -->
 <a id='snippet-configure_approvaltests'></a>
 ```py
-def configure_approvaltests():
+def configure_approvaltests() -> None:
     set_default_reporter(my_preferred_reporter)
 ```
 <sup><a href='/tests/approvals_config.py#L9-L12' title='Snippet source file'>snippet source</a> | <a href='#snippet-configure_approvaltests' title='Start of snippet'>anchor</a></sup>
