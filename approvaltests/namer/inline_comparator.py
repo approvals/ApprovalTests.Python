@@ -44,14 +44,18 @@ class InlineComparator(Namer):
     @staticmethod
     def get_caller_method(caller_frame: FrameInfo) -> Callable[..., Any]:
         caller_function_name: str = caller_frame[3]
-        caller_function_object = caller_frame.frame.f_globals.get(caller_function_name)
+        caller_function_object: object = caller_frame.frame.f_globals.get(
+            caller_function_name
+        )
         if caller_function_object:
             # pytest function
+            assert callable(caller_function_object)
             return caller_function_object
         # unittest class function
         className = get_class_name_for_frame(caller_frame)
         clazz = caller_frame.frame.f_globals.get(className)
-        caller_function_object = clazz.__dict__.get(caller_function_name)
+        caller_function_object = getattr(clazz, caller_function_name)
+        assert callable(caller_function_object)
         return caller_function_object
 
     def register(
