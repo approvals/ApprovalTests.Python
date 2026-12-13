@@ -23,7 +23,7 @@ def load_person() -> str:
 
 
 # begin-snippet: test_logging_separately
-def test_load_person_logs():
+def test_load_person_logs() -> None:
     with verify_logging():
         load_person()
 
@@ -32,7 +32,7 @@ def test_load_person_logs():
 
 
 # begin-snippet: test_logging_separately_results
-def test_load_person_results():
+def test_load_person_results() -> None:
     verify(load_person())
 
 
@@ -40,7 +40,7 @@ def test_load_person_results():
 
 
 # begin-snippet: testing_logging_combined_with_results
-def test_load_person_logs_and_results():
+def test_load_person_logs_and_results() -> None:
     with verify_logging():
         logging.info(f"result = {load_person()}")
 
@@ -49,7 +49,7 @@ def test_load_person_logs_and_results():
 
 
 # begin-snippet: testing_logging_with_namer_factory
-def test_load_person_logs_and_results_separately():
+def test_load_person_logs_and_results_separately() -> None:
     with verify_logging(options=NamerFactory.with_parameters("logging")):
         verify(load_person())
 
