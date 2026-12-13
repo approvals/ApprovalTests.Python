@@ -21,7 +21,7 @@ You can build your own GenericDiffReporter
 <a id='snippet-custom_generic_diff_reporter'></a>
 ```py
 class GettingStartedTest(unittest.TestCase):
-    def test_simple(self):
+    def test_simple(self) -> None:
         verify(
             "Hello",
             options=Options().with_reporter(
