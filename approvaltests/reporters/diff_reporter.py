@@ -1,4 +1,5 @@
 from approvaltests.core.reporter import Reporter
+from approvaltests.core.reporter_factory import ReporterFactory
 from approvaltests.reporters.generic_diff_reporter_factory import (
     GenericDiffReporterFactory,
 )
@@ -24,7 +25,7 @@ class DiffReporter(FirstWorkingReporter):
     At present, the default Reporter is the DiffReporter.
     """
 
-    def __init__(self, reporter_factory=None) -> None:
+    def __init__(self, reporter_factory: ReporterFactory | None = None) -> None:
         factory = reporter_factory or GenericDiffReporterFactory()
 
         reporters: list[Reporter] = []

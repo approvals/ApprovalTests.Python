@@ -7,6 +7,7 @@ from typing_extensions import override
 from approval_utilities.utilities.deprecated import deprecated
 from approval_utilities.utils import get_adjacent_file
 from approvaltests.core.reporter import Reporter
+from approvaltests.core.reporter_factory import ReporterFactory
 from approvaltests.reporters.generic_diff_reporter import GenericDiffReporter
 from approvaltests.reporters.generic_diff_reporter_config import (
     GenericDiffReporterConfig,
@@ -20,7 +21,7 @@ class NoConfigReporter(Reporter):
         raise RuntimeError("This machine has no reporter configuration")
 
 
-class GenericDiffReporterFactory:
+class GenericDiffReporterFactory(ReporterFactory):
     reporter_configs: list[GenericDiffReporterConfig] = []
 
     def __init__(self) -> None:
@@ -72,6 +73,7 @@ class GenericDiffReporterFactory:
     def get_all_reporters(self) -> Iterator[GenericDiffReporter]:
         return self.get_all_reporters_from_config()
 
+    @override
     def get_all_reporters_from_config(self) -> Iterator[GenericDiffReporter]:
         instances = (self._create_reporter(r) for r in self.reporter_configs)
         return instances
