@@ -7,7 +7,7 @@ my_preferred_reporter = None
 
 
 # begin-snippet: configure_approvaltests
-def configure_approvaltests():
+def configure_approvaltests() -> None:
     set_default_reporter(my_preferred_reporter)
     # end-snippet
     # begin-snippet: default_reporter
