@@ -1,4 +1,5 @@
 from collections.abc import Callable, Sequence
+from functools import partial
 from typing import Any
 
 from approval_utilities.utilities.exceptions.multiple_exceptions import (
@@ -30,7 +31,7 @@ def gather_all_exceptions(
 ) -> ExceptionCollector:
     collector = ExceptionCollector()
     for parameter in parameters:
-        collector.gather(lambda p=parameter: code_to_execute(p))
+        collector.gather(partial(code_to_execute, parameter))
 
     return collector
 
