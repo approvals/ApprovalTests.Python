@@ -22,7 +22,7 @@ def test_result_formatting_for_results_with_indentation() -> None:
     class DummyExecutableCommand(ExecutableCommand):
         @override
         def get_command(self) -> str:
-            return None
+            return executed_command
 
         @override
         def execute_command(self, command: str) -> str:
@@ -40,7 +40,7 @@ def test_result_formatting_for_non_empty_command() -> None:
     class DummyExecutableCommand(ExecutableCommand):
         @override
         def get_command(self) -> str:
-            return None
+            return executed_command
 
         @override
         def execute_command(self, command: str) -> str:
@@ -54,4 +54,6 @@ def test_result_formatting_for_non_empty_command() -> None:
 
 def test_result_formatting_for_empty() -> None:
     # ApprovalTests doesn't try to execute empty commands
-    assert "" == ExecutableCommandReporter.execute_command_and_format_result(None, None)
+    assert "" == ExecutableCommandReporter.execute_command_and_format_result(
+        None, CountryLoader()
+    )
