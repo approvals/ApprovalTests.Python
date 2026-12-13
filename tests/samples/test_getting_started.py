@@ -7,7 +7,7 @@ from approvaltests.reporters.generic_diff_reporter import GenericDiffReporter
 
 # begin-snippet: select_reporter_from_class
 class TestSelectReporterFromClass(unittest.TestCase):
-    def test_simple(self):
+    def test_simple(self) -> None:
         verify("Hello", options=Options().with_reporter(ReportWithBeyondCompare()))
 
 
@@ -16,7 +16,7 @@ class TestSelectReporterFromClass(unittest.TestCase):
 
 # begin-snippet: custom_generic_diff_reporter
 class GettingStartedTest(unittest.TestCase):
-    def test_simple(self):
+    def test_simple(self) -> None:
         verify(
             "Hello",
             options=Options().with_reporter(
