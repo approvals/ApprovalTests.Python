@@ -10,7 +10,7 @@ In the example shown below, we pass in an `options` with a reporter we're select
 <a id='snippet-select_reporter_from_class'></a>
 ```py
 class TestSelectReporterFromClass(unittest.TestCase):
-    def test_simple(self):
+    def test_simple(self) -> None:
         verify("Hello", options=Options().with_reporter(ReportWithBeyondCompare()))
 ```
 <sup><a href='/tests/samples/test_getting_started.py#L8-L14' title='Snippet source file'>snippet source</a> | <a href='#snippet-select_reporter_from_class' title='Start of snippet'>anchor</a></sup>

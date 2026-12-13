@@ -68,7 +68,7 @@ With this approach, we leverage the logging mechanism to also verify the output.
 <!-- snippet: testing_logging_combined_with_results -->
 <a id='snippet-testing_logging_combined_with_results'></a>
 ```py
-def test_load_person_logs_and_results():
+def test_load_person_logs_and_results() -> None:
     with verify_logging():
         logging.info(f"result = {load_person()}")
 ```
@@ -104,7 +104,7 @@ This method introduces the `.logging` extension to generate two distinct `.appro
 <!-- snippet: testing_logging_with_namer_factory -->
 <a id='snippet-testing_logging_with_namer_factory'></a>
 ```py
-def test_load_person_logs_and_results_separately():
+def test_load_person_logs_and_results_separately() -> None:
     with verify_logging(options=NamerFactory.with_parameters("logging")):
         verify(load_person())
 ```
@@ -152,7 +152,7 @@ This option divides the verification into two distinct tests: one for logs and a
 <!-- snippet: test_logging_separately -->
 <a id='snippet-test_logging_separately'></a>
 ```py
-def test_load_person_logs():
+def test_load_person_logs() -> None:
     with verify_logging():
         load_person()
 ```
@@ -178,7 +178,7 @@ root INFO
 <!-- snippet: test_logging_separately_results -->
 <a id='snippet-test_logging_separately_results'></a>
 ```py
-def test_load_person_results():
+def test_load_person_results() -> None:
     verify(load_person())
 ```
 <sup><a href='/tests/logging/test_logging_examples.py#L34-L39' title='Snippet source file'>snippet source</a> | <a href='#snippet-test_logging_separately_results' title='Start of snippet'>anchor</a></sup>
