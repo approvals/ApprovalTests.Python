@@ -28,10 +28,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: approvals/ApprovalTests.Python.StarterProject
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v7
-        with:
-          python-version: ${{ matrix.python-version }}
+      - run: echo "${{ matrix.python-version }}" > .python-version
+      - uses: jdx/mise-action@v5.2.9
       - name: Replace package in requirements.txt
         run: |
           sed -i.bak 's/^approvaltests$/${{ matrix.package }}/' requirements.txt
@@ -39,14 +37,14 @@ jobs:
         shell: bash
       - name: Run Tests
         run: |
-          ./run_tests.sh
+          ./build_and_test
         shell: bash
       - name: Print ${{ matrix.package }} Version
         if: always()
         run: |
-          .tox/py/bin/pip show ${{ matrix.package }} || .tox/py/Scripts/pip show ${{ matrix.package }}
+          uv pip show --python .venv ${{ matrix.package }}
           echo "## ${{ matrix.package }} Version" >> $GITHUB_STEP_SUMMARY
-          (.tox/py/bin/pip show ${{ matrix.package }} || .tox/py/Scripts/pip show ${{ matrix.package }}) | grep Version >> $GITHUB_STEP_SUMMARY
+          uv pip show --python .venv ${{ matrix.package }} | grep Version >> $GITHUB_STEP_SUMMARY
         shell: bash
       - name: Publish Test Report
         uses: mikepenz/action-junit-report@v6
