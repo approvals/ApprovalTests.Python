@@ -29,7 +29,7 @@ jobs:
         with:
           repository: approvals/ApprovalTests.Python.StarterProject
       - run: echo "${{ matrix.python-version }}" > .python-version
-      - uses: jdx/mise-action@v5.6.1
+      - uses: jdx/mise-action@v5.6.2
       - name: Replace package in requirements.txt
         run: |
           sed -i.bak 's/^approvaltests$/${{ matrix.package }}/' requirements.txt
