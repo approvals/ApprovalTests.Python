@@ -54,9 +54,9 @@ class InlineComparator(Namer):
         # unittest class function
         className = get_class_name_for_frame(caller_frame)
         clazz = caller_frame.frame.f_globals.get(className)
-        caller_function_object = getattr(clazz, caller_function_name)
-        assert callable(caller_function_object)
-        return caller_function_object
+        method: Callable[..., Any] = getattr(clazz, caller_function_name)
+        assert callable(method)
+        return method
 
     def register(
         self, options: Options, inline_options: InlineOptions | None = None
